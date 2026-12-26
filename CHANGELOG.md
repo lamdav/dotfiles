@@ -1,3 +1,8 @@
+## [1.5.4] - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- Kitty bold/italic font names don't resolve, fall back to Menlo
 ## [1.5.3] - 2026-12-26
 
 ### 🐛 Bug Fixes
@@ -14,6 +19,7 @@
 ### ⚙️ Miscellaneous Tasks
 
 - *(mise)* Bump java to temurin-27
+- Release v1.5.3
 ## [1.5.2] - 2026-11-02
 
 ### 🐛 Bug Fixes
