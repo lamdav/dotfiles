@@ -1,3 +1,19 @@
+## [1.5.3] - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- *(zsh)* Set XDG_BIN_HOME to keep installer PATH entries normalized
+- *(deps)* Bump filelock to 4.7.0, raise min Python to 3.11
+- Correct real bugs found by a full-repo audit; refresh stale docs
+
+### 📚 Documentation
+
+- Update mise java version in CLAUDE.md
+- Fix Ubuntu install phase order; enable unifi-network/desktop-commander plugins
+
+### ⚙️ Miscellaneous Tasks
+
+- *(mise)* Bump java to temurin-27
 ## [1.5.2] - 2026-11-02
 
 ### 🐛 Bug Fixes
@@ -17,6 +33,7 @@
 
 - Migrate aerospace config to config-version 2
 - Remove dead legacy installer scripts
+- Release v1.5.2
 ## [1.5.1] - 2026-11-01
 
 ### 📚 Documentation
