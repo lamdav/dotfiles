@@ -161,7 +161,7 @@ node   = "lts"
 yarn   = "latest"
 python = "latest"
 go     = "latest"
-java   = "temurin-21"
+java   = "temurin-27"
 
 "pypi:pre-commit" = "latest"
 "pypi:poetry"     = "latest"
