@@ -41,15 +41,6 @@ python3 notify.py --test                       # Test notification
 python3 notify.py --jobs                       # Check background jobs
 ```
 
-### 5. 📊 Status Line (`status_line.py`)
-Dynamic window title with git, system load, battery, and time info.
-
-```bash
-python3 status_line.py once                    # Update once
-python3 status_line.py run                     # Continuous updates
-python3 status_line.py config                  # Show configuration
-```
-
 ## Shell Functions
 
 Add these to your `.zshrc` for convenient access:
@@ -60,7 +51,6 @@ ksave() { ~/.config/kitty/kitty-customizations/session_manager.py save "$1"; }
 kload() { ~/.config/kitty/kitty-customizations/session_manager.py load "$1"; }
 ksplit() { ~/.config/kitty/kitty-customizations/smart_split.py; }
 knotify() { ~/.config/kitty/kitty-customizations/notify.py "$@"; }
-kstatus() { ~/.config/kitty/kitty-customizations/status_line.py once; }
 ktheme() { ~/.config/kitty/kitty-customizations/theme_switcher.py; }
 ```
 
@@ -69,14 +59,10 @@ ktheme() { ~/.config/kitty/kitty-customizations/theme_switcher.py; }
 1. **Enable kitty remote control** in `kitty.conf`:
    ```
    allow_remote_control yes
-   listen_on unix:@mykitty
+   listen_on unix:/tmp/mykitty
    ```
 
 2. **For notifications**: macOS with `osascript` (built-in)
-
-3. **For git status**: Git installed and repositories
-
-4. **For battery info**: macOS with `pmset` (built-in)
 
 ## Usage Examples
 
@@ -98,12 +84,6 @@ knotify make all
 kload dev-work
 ```
 
-### Automatic Status Updates
-```bash
-# Add to your shell prompt function or run in background
-kstatus run &
-```
-
 ### Directory-Based Themes
 The theme switcher comes with default rules for:
 - `/Users/lamdav/work` → Work theme (dark green)
@@ -122,9 +102,6 @@ You can add keybindings for these scripts:
 ```
 # Smart splitting
 map cmd+alt+d launch --type=overlay ~/.config/kitty/kitty-customizations/smart_split.py
-
-# Quick status update
-map cmd+alt+s launch --type=overlay ~/.config/kitty/kitty-customizations/status_line.py once
 
 # Theme switch for current directory
 map cmd+alt+t launch --type=overlay ~/.config/kitty/kitty-customizations/theme_switcher.py

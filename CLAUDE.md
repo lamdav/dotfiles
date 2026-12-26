@@ -71,7 +71,7 @@ dotfiles/
 
 ## Shell Architecture (zsh/)
 
-**Framework:** Oh My Zsh + antidote plugin manager + Powerlevel10k
+**Framework:** antidote plugin manager + Powerlevel10k (no Oh My Zsh framework — `.zshrc` never sources `oh-my-zsh.sh`; plugins just happen to come from the Oh My Zsh ecosystem)
 
 ### Module Load Order (critical — do not reorder)
 
@@ -166,6 +166,9 @@ java   = "temurin-27"
 "pypi:pre-commit" = "latest"
 "pypi:poetry"     = "latest"
 "pypi:commitizen" = "latest"
+
+golangci-lint = "latest"  # Go/JVM build tools — avoids pulling in a separate
+gradle        = "latest"  # go/openjdk as a build-only dependency
 ```
 
 **yarn is mise-managed directly, not via corepack.** Node dropped corepack
@@ -337,7 +340,7 @@ Sync across machines is opt-in (`atuin register`/`atuin login`), not configured 
 
 ## AeroSpace (aerospace/)
 
-i3-inspired tiling WM. Workspaces: 1-9, S (Spotify), F (Finder), M (Mail).
+i3-inspired tiling WM. Workspaces: 1-9, S (Spotify), F (Finder), M (Mail), T (Tracking, pinned to the left monitor), Y (pinned to the right monitor).
 
 Key bindings (all `alt+`):
 - `h/j/k/l` — focus window

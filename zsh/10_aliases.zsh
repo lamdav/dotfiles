@@ -77,7 +77,7 @@ if command -v git >/dev/null 2>&1; then
   alias gb='git branch'
 
   # Advanced git operations
-  alias git-clean='git -c gc.reflogExpire=0 -c gc.reflogExpireUnreachable=0 -c gc.rerereresolved=0 -c gc.rerereunresolved=0 -c gc.pruneExpire=now gc "$@"'
+  alias git-clean='git -c gc.reflogExpire=0 -c gc.reflogExpireUnreachable=0 -c gc.rerereresolved=0 -c gc.rerereunresolved=0 -c gc.pruneExpire=now gc'
 fi
 
 # =============================================================================
@@ -142,7 +142,7 @@ alias ....='cd ../../..'
 # ZSH MANAGEMENT
 # =============================================================================
 
-alias editzsh="$EDITOR ~/.zshrc"
+alias editzsh='$EDITOR ~/.zshrc'
 alias refreshzsh="exec zsh"
 alias reloadzsh="source ~/.zshrc"
 

@@ -68,6 +68,7 @@ _direnv_completion_hook() {
     unset _DIRENV_COMPLETION_DIR_LOADED
   fi
 }
+autoload -Uz add-zsh-hook
 add-zsh-hook precmd _direnv_completion_hook
 
 # =============================================================================

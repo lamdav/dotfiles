@@ -185,9 +185,9 @@ class ConcreteSymlinkManager(SymlinkManager):
 
         # Modular zsh configuration
         zsh_modules_dir = dotfiles_dir / "zsh"
+        zsh_config_dir = Path.home() / ".config" / "zsh"
         if zsh_modules_dir.exists():
             console.print("Setting up modular Zsh configuration...")
-            zsh_config_dir = Path.home() / ".config" / "zsh"
             zsh_config_dir.mkdir(parents=True, exist_ok=True)
 
             module_count = 0

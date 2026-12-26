@@ -1,201 +1,106 @@
 # Modular Zsh Configuration
 
-This directory contains a modular Zsh configuration that splits the traditional monolithic `.zshrc` into focused, maintainable modules.
+This directory contains a modular Zsh configuration that splits the traditional monolithic `.zshrc` into focused, numbered modules, each loaded in three layers (shared, OS family, distro). See the repo's top-level `CLAUDE.md` for the full load-order table and platform-layer details — this file covers day-to-day usage.
 
-## 📁 Module Structure
+## Module Structure
 
-### Core Modules (loaded in order)
+### Core modules (loaded in numeric order — do not reorder)
 
-1. **`options.zsh`** - ZSH options and behavior configuration
-   - History settings (50k lines, deduplication)
-   - Directory navigation (auto_cd, pushd behavior)
-   - Completion behavior (auto_menu, smart completion)
-   - Globbing and expansion (extended_glob, case insensitive)
-   - Safety features (spell correction, no_clobber)
+1. **`01_options.zsh`** — History, globbing, safety (`no_clobber`). No dependencies.
+2. **`02_environment.zsh`** — PATH, FPATH, exports, tool env vars. Must set FPATH before compinit.
+3. **`03_plugins.zsh`** — antidote init + plugin load. Adds to FPATH; cache writes use `>|` (not `>`) because of `no_clobber`.
+4. **`04_completion.zsh`** — `compinit` + completion config. Requires the complete FPATH from `03_plugins.zsh`.
+5. **`05_keybindings.zsh`** — Key bindings. Requires the completion system.
+6. **`06_lazy-loading.zsh`** — Generic `lazy_load`/`group_lazy_load` helpers. Node/Python/Java version management is handled by `mise`, not lazy-loaded here anymore.
+7. **`10_aliases.zsh`** — Aliases and shell functions. Requires tools on PATH.
+8. **`99_integrations.zsh`** — mise, fzf, zoxide, direnv, p10k. Runs last.
 
-2. **`completion.zsh`** - Completion system setup
-   - Optimized compinit (daily regeneration)
-   - Completion styling and colors
-   - Process and user filtering
-   - Caching for performance
+### Platform layers
 
-3. **`keybindings.zsh`** - Key bindings configuration
-   - Emacs-style key bindings (configurable)
-   - Enhanced history search (up/down arrow)
-   - Terminal application mode support
-   - Word movement and deletion
-   - Command line editing
+Each module above loads in up to three layers, interleaved: shared (this directory), OS family (`linux/`, skipped on macOS), and distro (`macos/` or `ubuntu/`). A platform file overrides or extends its shared counterpart — e.g. `macos/10_aliases.zsh` adds `refreshbar` and the kitty `ssh` alias; `linux/10_aliases.zsh` adds the `fd`→`fdfind`/`bat`→`batcat` shims.
 
-4. **`environment.zsh`** - Environment variables and PATH
-   - Core environment (EDITOR, PAGER, etc.)
-   - Language/locale settings
-   - Tool-specific configurations
-   - Optimized PATH construction
-   - External integrations (Google Cloud SDK)
+## Usage
 
-5. **`lazy-loading.zsh`** - Performance-optimized lazy loading
-   - Generic lazy loading functions
-   - Node.js (NVM) with smart binary detection
-   - Python (pyenv) integration
-   - Java (JABBA) support
-   - Prevents startup slowdown
-
-6. **`aliases.zsh`** - Aliases and utility functions
-   - Modern CLI tool replacements (eza, bat, rg)
-   - Git workflow aliases
-   - Safety aliases (rm -i, cp -i, mv -i)
-   - Utility functions (mkcd, extract, benchmarkzsh)
-   - Alias listing command
-
-7. **`integrations.zsh`** - External tool integrations
-   - Claude Code integration
-   - Kitty terminal enhancements
-   - Antidote plugin manager
-   - Powerlevel10k configuration
-   - Custom configuration support
-
-## 🚀 Benefits
-
-### Performance
-- **Faster startup**: Lazy loading prevents blocking operations
-- **Optimized completion**: Daily compinit regeneration
-- **Efficient PATH**: Single construction without duplicates
-- **Smart caching**: Plugin and completion caching
-
-### Maintainability
-- **Focused modules**: Each file has a single responsibility
-- **Easy debugging**: Enable profiling with `zmodload zsh/zprof`
-- **Version control**: Track changes to specific functionality
-- **Documentation**: Each module is self-documenting
-
-### Flexibility
-- **Selective loading**: Skip modules by commenting out
-- **Easy customization**: Modify individual modules
-- **Fallback support**: Graceful handling of missing files
-- **Custom extensions**: Add your own modules
-
-## 🔧 Usage
-
-### Main Commands
+### Main commands
 
 ```bash
-# List all available aliases
-aliases
-
-# Benchmark shell performance
-benchmarkzsh
-
-# Update plugins
-updateplugins
-
-# Edit main configuration
-editzsh
-
-# Reload configuration
-refreshzsh
+aliases         # List all available aliases
+benchmarkzsh    # Benchmark shell startup (10 runs)
+updateplugins   # Regenerate the antidote plugin cache
+editzsh         # Open ~/.zshrc in $EDITOR
+refreshzsh      # exec zsh (full restart)
+reloadzsh       # source ~/.zshrc (reload in place)
+mkcd <dir>      # mkdir + cd
+extract <file>  # Universal archive extractor
+y               # Launch yazi; cd's the shell to wherever you exited it
+envrc-init      # Scaffold .envrc from the direnv layout helpers
 ```
 
-### Kitty Integration (when using Kitty terminal)
+### Kitty integration (macOS only)
 
 ```bash
-# Show kitty shortcuts
-kitty-help
+kitty-help      # Print all kitty keybindings
 
-# Session management
-ksave <name>    # Save current session
-kload <name>    # Load saved session
-
-# Smart splitting
+ksave <name>    # Save current kitty session
+kload <name>    # Load a saved session
 ksplit          # Intelligent split based on window size
-
-# Notifications
-knotify <cmd>   # Monitor command and notify on completion
-
-# Theme switching
-ktheme          # Switch theme based on directory
+knotify <cmd>   # Monitor a command and notify on completion
+ktheme          # Switch kitty theme based on directory
 ```
 
-### Development Tools (lazy-loaded)
+### Tool/version management
+
+Node, Python, Go, Java, and the `pypi:`-backed CLI tools (pre-commit, poetry, commitizen) are managed by `mise`, configured once in `mise/config.toml` — not by anything in this directory:
 
 ```bash
-# Node.js
-nvm use <version>
-npm install
-node script.js
-
-# Python
-pyenv global <version>
-python script.py
-
-# Java
-loadjabba
-jabba use <version>
+mise install                  # install all tools from config
+mise use node@20              # switch version in current project
+mise exec -- node script.js   # run with the mise-managed runtime
 ```
 
-## 🛠 Customization
+See the top-level `CLAUDE.md` "Version Management (mise)" section for the full command list.
 
-### Adding New Modules
+## Customization
 
-1. Create new `.zsh` file in this directory
-2. Add module name to `zsh_modules` array in `~/.zshrc`
-3. Follow the existing module structure with clear sections
+### Adding a new module
 
-### Custom Configuration
+1. Create a new `NN_name.zsh` file here (shared) and/or under `macos/`, `linux/`, `ubuntu/` as needed — the number controls load order relative to the existing modules.
+2. Guard any tool-specific logic in shared modules with `command -v <tool>` so it degrades gracefully on a machine without that tool.
+3. Re-run the installer (`dot install` / `dot status --fix`) so the new file gets symlinked into `~/.config/zsh/`.
 
-Create `~/.zshrc_custom` for personal customizations that won't be tracked in version control.
+### Custom, untracked configuration
 
-### Environment-Specific Settings
+Create `~/.zshrc_custom` for personal overrides you don't want tracked in version control; `.zlogin` sources it if present.
 
-Modules automatically adapt to available tools:
-- Only loads integrations if tools are installed
-- Graceful fallbacks for missing dependencies
-- Conditional feature enablement
+## Troubleshooting
 
-## 🐛 Troubleshooting
-
-### Performance Issues
+### Startup is slow
 ```bash
-# Enable profiling
-# Uncomment first line in ~/.zshrc: zmodload zsh/zprof
-refreshzsh
-# Check output at bottom of shell startup
-
-# Benchmark startup time
 benchmarkzsh
+# Uncomment the zprof lines in ~/.zshrc, then refreshzsh, and check the
+# profiling output at the bottom of shell startup.
 ```
 
-### Module Loading Issues
+### Plugins not loading
 ```bash
-# Check for error messages during startup
-# Modules with issues will show warning messages
+updateplugins && exec zsh
+```
 
-# Verify module files exist
+### A module seems to have broken
+```bash
+# Modules live under ~/.config/zsh/ (shared) and ~/.config/zsh/{macos,linux,ubuntu}/
 ls -la ~/.config/zsh/
 
-# Test individual modules
-source ~/.config/zsh/options.zsh
+# Source one module directly to see its errors in isolation
+source ~/.config/zsh/01_options.zsh
 ```
 
-### Missing Features
+### A modern-CLI alias isn't working
 ```bash
-# Check if tools are installed
-which eza bat rg fd
-
-# Install missing tools
-brew install eza bat ripgrep fd-find
-
-# Reload to enable new features
+which eza bat rg fd zoxide dust xh jaq btop
+# Install whatever's missing, e.g.:
+brew bundle --file brew/Brewfile.devtools
 refreshzsh
 ```
 
-## 📋 Module Dependencies
-
-- **options.zsh**: No dependencies
-- **completion.zsh**: Requires `options.zsh`
-- **keybindings.zsh**: Requires `completion.zsh`
-- **environment.zsh**: No dependencies
-- **lazy-loading.zsh**: Requires `environment.zsh`
-- **aliases.zsh**: Requires all previous modules
-- **integrations.zsh**: Requires all previous modules
-
-Loading order is important and handled automatically by the main `.zshrc` file.
+See the top-level `CLAUDE.md` troubleshooting table for more (symlink repair, `no_clobber` redirect errors, etc).

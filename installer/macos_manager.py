@@ -131,6 +131,7 @@ class ConcreteMacOSManager(MacOSManager):
                 proc.wait(timeout=2)
             except subprocess.TimeoutExpired:
                 proc.kill()
+                proc.wait()
 
             # Also kill any remaining quick-access-terminal processes
             subprocess.run(
