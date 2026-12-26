@@ -35,7 +35,7 @@ uv run dot install --skip-system
 python installer/main.py install --skip-system
 ```
 
-Installs in phases: apt base tools → Neovim (unstable PPA) → eza → gh → git-delta → fzf → antidote → mise → uv → zoxide → kitty terminfo.
+Installs in phases: apt base tools → Neovim (unstable PPA) → eza → gh → fzf → git-delta → antidote → mise → uv → zoxide → git-cliff → kitty terminfo.
 
 ## Post-Installation
 

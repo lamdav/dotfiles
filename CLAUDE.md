@@ -411,7 +411,7 @@ Components installed:
 ```bash
 dot install --skip-system
 ```
-Installs in phases: apt base tools → Neovim (unstable PPA) → eza → gh → git-delta → fzf → antidote → mise → zoxide → kitty terminfo. macOS-only components (AeroSpace, Übersicht, Kitty config, system prefs) are automatically skipped.
+Installs in phases: apt base tools → Neovim (unstable PPA) → eza → gh → fzf → git-delta → antidote → mise → uv → zoxide → git-cliff → kitty terminfo. macOS-only components (AeroSpace, Übersicht, Kitty config, system prefs) are automatically skipped.
 
 **Template files** (copied with substitution, not symlinked):
 - `ubersicht/aerospace-mode.jsx` — contains `__HOME__` placeholder replaced with the actual home directory at install time. Do not symlink this file; run the installer to redeploy after edits.
